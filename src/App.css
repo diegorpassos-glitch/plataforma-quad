@@ -1,0 +1,5 @@
+.app { display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+.app__body { display:flex; flex:1; overflow:hidden; }
+.app__main { flex:1; overflow-y:auto; background:var(--bg); }
+.app__content { max-width:1440px; margin:0 auto; padding:26px 28px; }
+@media (max-width:600px) { .app__content { padding:16px 14px; } }

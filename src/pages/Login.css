@@ -1,0 +1,40 @@
+.login {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--qd) 0%, var(--qm) 55%, var(--qb) 100%);
+  position: relative; overflow: hidden;
+}
+.login__bg { position: absolute; inset: 0; pointer-events: none; }
+.login__bg-orb {
+  position: absolute; border-radius: 50%; filter: blur(70px); opacity: .25;
+}
+.login__bg-orb--1 { width: 400px; height: 400px; top: -80px; left: -80px; background: radial-gradient(circle, rgba(255,255,255,.4) 0%, transparent 70%); }
+.login__bg-orb--2 { width: 300px; height: 300px; bottom: -60px; right: -60px; background: radial-gradient(circle, rgba(255,255,255,.3) 0%, transparent 70%); }
+.login__bg-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.login__box {
+  position: relative; width: 420px;
+  background: var(--sf); border: 1.5px solid var(--bd2);
+  border-radius: 16px; padding: 40px 38px;
+  box-shadow: 0 12px 48px rgba(10,58,82,.35);
+  animation: fadeUp .4s ease both; margin: 16px;
+}
+.login__brand { display: flex; align-items: center; gap: 15px; margin-bottom: 32px; }
+.login__logo {
+  width: 50px; height: 50px; border-radius: 11px;
+  background: linear-gradient(135deg, var(--qm), var(--qb));
+  font-family: var(--font-display); font-size: 26px; font-weight: 800;
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; box-shadow: 0 4px 14px rgba(14,159,216,.4);
+}
+.login__title { font-family: var(--font-display); font-size: 22px; letter-spacing: .1em; color: var(--qd); font-weight: 800; }
+.login__sub { font-size: 12px; color: var(--tx3); margin-top: 2px; }
+.login__form { display: flex; flex-direction: column; gap: 15px; }
+.login__error {
+  background: var(--red-dim); border: 1.5px solid var(--red-bd);
+  color: var(--red); padding: 9px 13px; border-radius: var(--radius); font-size: 13px;
+}
+.login__btn { width: 100%; justify-content: center; margin-top: 4px; }
+.login__footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--tx3); border-top: 1px solid var(--bd); padding-top: 16px; }

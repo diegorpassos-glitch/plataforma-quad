@@ -1,0 +1,38 @@
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.user-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-card__avatar {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.user-card__avatar[data-perfil="coordenacao"] { background: var(--accent-dim); color: var(--accent); }
+.user-card__avatar[data-perfil="gestao"]      { background: var(--purple-dim); color: var(--purple); }
+.user-card__avatar[data-perfil="professor"]   { background: var(--blue-dim);   color: var(--blue); }
+.user-card__avatar[data-perfil="aluno"]       { background: var(--green-dim);  color: var(--green); }
+
+.user-card__info { display: flex; flex-direction: column; gap: 5px; }
+.user-card__nome { font-size: 15px; font-weight: 600; }
+.user-card__eu   { font-size: 12px; color: var(--text3); font-weight: 400; }
+.user-card__email { font-size: 12px; color: var(--text3); }
+
+.user-card__actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}

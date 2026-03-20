@@ -1,0 +1,190 @@
+.disp-saving {
+  font-size: 12px; color: var(--qm); font-weight: 600;
+  animation: pulse 1s infinite;
+}
+
+.disp-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Bloco por professor */
+.disp-prof-bloco {
+  background: var(--sf);
+  border: 1.5px solid var(--bd);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.disp-prof-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--qd) 0%, var(--qm) 100%);
+  flex-wrap: wrap;
+}
+
+.disp-prof-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  border: 2px solid rgba(255,255,255,.5);
+  color: #fff; font-family: var(--font-display);
+  font-size: 20px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.disp-prof-info { flex: 1; }
+.disp-prof-nome  { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #fff; letter-spacing: .05em; }
+.disp-prof-email { font-size: 12px; color: rgba(255,255,255,.65); margin-top: 1px; }
+
+.disp-prof-resumo { display: flex; gap: 8px; flex-wrap: wrap; }
+.disp-resumo-item {
+  font-size: 12px; font-weight: 700; padding: 3px 10px;
+  border-radius: 99px; white-space: nowrap;
+}
+.disp-resumo-item--sim { background: rgba(34,197,94,.2);  color: #a8f0cc; }
+.disp-resumo-item--nao { background: rgba(239,68,68,.2);  color: #fca8a8; }
+.disp-resumo-item--ro  { background: rgba(255,255,255,.1); color: rgba(255,255,255,.6); }
+
+/* Grade */
+.disp-grade-wrap {
+  overflow-x: auto;
+}
+
+.disp-grade {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.disp-th {
+  padding: 9px 8px;
+  text-align: center;
+  background: var(--bg);
+  border-bottom: 1.5px solid var(--bd);
+  border-right: 1px solid var(--bd);
+  font-size: 12px;
+  font-weight: 700;
+}
+.disp-th--turno { width: 70px; }
+.disp-th--hora  { width: 90px; }
+.disp-th--fim   { opacity: .6; }
+.disp-th__dia   { font-family: var(--font-display); font-size: 13px; color: var(--qd); letter-spacing: .05em; }
+.disp-th__data  { font-size: 10px; color: var(--tx3); font-family: var(--font-mono); margin-top: 1px; }
+
+.disp-td-turno {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 6px 4px;
+  border-right: 1px solid var(--bd);
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+}
+
+.disp-td-hora {
+  padding: 6px 10px;
+  border-right: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+  text-align: center;
+  white-space: nowrap;
+}
+.disp-td-hora span { font-size: 12px; font-weight: 700; font-family: var(--font-mono); }
+.disp-hora-dur { font-size: 10px; color: var(--tx3); margin-left: 4px; }
+
+.disp-td {
+  padding: 4px;
+  border-right: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+}
+.disp-td--fim { opacity: .65; }
+.disp-td--bloqueado {
+  background: repeating-linear-gradient(
+    45deg, var(--bg2) 0px, var(--bg2) 4px, var(--bg) 4px, var(--bg) 8px
+  );
+  border-right: 1px solid var(--bd);
+  border-bottom: 1px solid var(--bd);
+}
+
+/* Célula de disponibilidade */
+.disp-celula {
+  min-height: 44px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  transition: all .12s;
+  border: 1.5px solid transparent;
+}
+.disp-celula--sim {
+  background: var(--green-dim);
+  border-color: var(--green-bd);
+}
+.disp-celula--nao {
+  background: var(--red-dim);
+  border-color: var(--red-bd);
+}
+.disp-celula--clicavel { cursor: pointer; }
+.disp-celula--clicavel:hover { filter: brightness(.94); transform: scale(1.03); }
+
+.disp-celula__hora   { font-size: 10px; font-family: var(--font-mono); color: var(--tx3); }
+.disp-celula__status { font-size: 15px; font-weight: 700; }
+.disp-celula--sim .disp-celula__status { color: var(--green); }
+.disp-celula--nao .disp-celula__status { color: var(--red); }
+
+/* Reuse nav classes from Cronograma */
+.cron-controles { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+.cron-nav { display:flex; align-items:center; gap:6px; }
+.cron-nav__btn { width:32px;height:32px;border-radius:var(--radius);background:var(--sf);border:1.5px solid var(--bd);color:var(--qm);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-weight:700; }
+.cron-nav__btn:hover { background:var(--sf2);border-color:var(--qb); }
+.cron-nav__label { font-size:13px;font-weight:600;color:var(--tx2);padding:0 6px; }
+.cron-nav__hoje { padding:5px 12px;border-radius:var(--radius);background:var(--sf2);border:1.5px solid var(--bd2);color:var(--qm);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;text-transform:uppercase;letter-spacing:.05em; }
+.cron-nav__hoje:hover { background:var(--qb);color:#fff;border-color:var(--qb); }
+.cron-filtros { margin-left:auto; }
+.cron-sel-turma { width:220px;font-size:13px; }
+
+/* Lock state */
+.disp-prof-bloco--locked .disp-grade-wrap { opacity: .75; }
+.disp-prof-bloco--locked .disp-prof-header {
+  background: linear-gradient(135deg, #4a5568 0%, #6a7888 100%);
+}
+
+/* Action buttons */
+.disp-prof-acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.disp-acao-btn {
+  font-size: 12px; font-weight: 700; padding: 5px 11px;
+  border-radius: var(--radius); border: none; cursor: pointer;
+  font-family: inherit; transition: all .12s; white-space: nowrap;
+}
+.disp-acao-btn--sim { background: rgba(34,197,94,.2); color: #a8f0cc; }
+.disp-acao-btn--sim:hover { background: rgba(34,197,94,.35); }
+.disp-acao-btn--nao { background: rgba(239,68,68,.2); color: #fca8a8; }
+.disp-acao-btn--nao:hover { background: rgba(239,68,68,.35); }
+
+.disp-lock-btn {
+  font-size: 12px; font-weight: 700; padding: 5px 12px;
+  border-radius: var(--radius); border: 1.5px solid; cursor: pointer;
+  font-family: inherit; transition: all .12s; white-space: nowrap;
+}
+.disp-lock-btn--open {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.3);
+  color: rgba(255,255,255,.8);
+}
+.disp-lock-btn--open:hover { background: rgba(255,255,255,.2); color: #fff; }
+.disp-lock-btn--locked {
+  background: rgba(239,68,68,.25);
+  border-color: rgba(239,68,68,.4);
+  color: #fca8a8;
+}
+.disp-lock-btn--locked:hover { background: rgba(239,68,68,.4); }

@@ -1,0 +1,123 @@
+.prof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.prof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prof-card__avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(249,115,22,.3);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.prof-card__info { display: flex; flex-direction: column; gap: 5px; }
+.prof-card__nome { font-size: 15px; font-weight: 600; }
+.prof-card__email { font-size: 12px; color: var(--text3); }
+.prof-card__turnos { display: flex; gap: 5px; flex-wrap: wrap; }
+.prof-card__actions { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* Turno checks */
+.turno-checks { display: flex; gap: 8px; }
+.turno-check {
+  padding: 7px 16px;
+  border-radius: var(--radius);
+  font-size: 13px; font-weight: 600;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.turno-check:hover { background: var(--bg4); }
+.turno-check--active {
+  background: var(--accent-dim);
+  border-color: rgba(249,115,22,.4);
+  color: var(--accent);
+}
+
+/* Disciplinas */
+.disc-add {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: flex-end;
+}
+.disc-add .field { flex: 1; }
+
+.disc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.disc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  transition: border-color .15s;
+}
+.disc-item:hover { border-color: var(--border2); }
+.disc-item__dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.disc-item__nome { flex: 1; font-size: 14px; font-weight: 500; }
+.disc-item__remove {
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.disc-item__remove:hover { background: var(--red-dim); color: var(--red); }
+
+/* Vínculos */
+.vinc-vazio {
+  text-align: center; padding: 16px; color: var(--tx3); font-size: 13px;
+  background: var(--bg); border-radius: var(--radius); border: 1px dashed var(--bd2);
+  line-height: 1.7;
+}
+.vinc-lista { display: flex; flex-direction: column; gap: 6px; }
+.vinc-row {
+  display: grid; grid-template-columns: 1fr 1fr 28px;
+  gap: 8px; align-items: center;
+}
+.vinc-row--header {
+  font-size: 11px; font-weight: 700; color: var(--tx3);
+  text-transform: uppercase; letter-spacing: .05em; padding: 0 2px;
+}
+
+/* Prof card vínculos */
+.prof-card__vinculos { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.prof-vinc-item {
+  display: flex; gap: 6px; align-items: baseline;
+  padding: 4px 8px; background: var(--sf2); border-radius: 5px; border: 1px solid var(--bd);
+}
+.prof-vinc-item__turma { font-size: 12px; font-weight: 700; color: var(--qm); white-space: nowrap; }
+.prof-vinc-item__discs { font-size: 11px; color: var(--tx2); }
+.prof-vinc-more        { font-size: 11px; color: var(--tx3); padding: 2px 6px; }

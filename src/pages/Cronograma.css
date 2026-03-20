@@ -1,0 +1,315 @@
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.cron-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+}
+.cron-top__left {}
+.cron-top__right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cron-titulo {
+  font-family: var(--font-display); font-size: 28px; letter-spacing: .06em;
+  font-weight: 800; color: var(--qd);
+}
+.cron-subtitulo { font-size: 13px; color: var(--tx2); margin-top: 2px; font-weight: 500; }
+
+.cron-stats { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tx2); }
+.cron-stats b { color: var(--qm); font-weight: 700; }
+.cron-stat-sep { color: var(--bd2); }
+
+.btn-print {
+  padding: 7px 14px; border-radius: var(--radius);
+  background: var(--sf); border: 1.5px solid var(--bd); color: var(--tx2);
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s;
+  font-family: inherit;
+}
+.btn-print:hover { background: var(--sf2); border-color: var(--bd2); color: var(--qm); }
+
+/* ── Controles ───────────────────────────────────────────────────────────── */
+.cron-controles {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.cron-nav { display: flex; align-items: center; gap: 6px; }
+.cron-nav__btn {
+  width: 32px; height: 32px; border-radius: var(--radius);
+  background: var(--sf); border: 1.5px solid var(--bd); color: var(--qm);
+  font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .15s; font-weight: 700;
+}
+.cron-nav__btn:hover { background: var(--sf2); border-color: var(--qb); }
+.cron-nav__label { font-size: 13px; font-weight: 600; color: var(--tx2); padding: 0 6px; }
+.cron-nav__hoje {
+  padding: 5px 12px; border-radius: var(--radius);
+  background: var(--sf2); border: 1.5px solid var(--bd2); color: var(--qm);
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; font-family: inherit;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.cron-nav__hoje:hover { background: var(--qb); color: #fff; border-color: var(--qb); }
+
+.cron-filtros { margin-left: auto; }
+.cron-sel-turma { width: 200px; font-size: 13px; }
+
+/* ── Legenda ─────────────────────────────────────────────────────────────── */
+.cron-legenda {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 14px; padding: 10px 14px;
+  background: var(--sf); border: 1px solid var(--bd); border-radius: var(--radius);
+}
+.legenda-item { display: flex; align-items: center; gap: 6px; }
+.legenda-cor { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.legenda-nome { font-size: 12px; font-weight: 600; color: var(--tx2); }
+
+/* ── Grade wrapper ───────────────────────────────────────────────────────── */
+.cron-grade-wrap {
+  background: var(--sf); border: 1.5px solid var(--bd);
+  border-radius: var(--radius-lg); overflow: auto;
+  box-shadow: var(--shadow);
+}
+
+/* ── Header de dias ──────────────────────────────────────────────────────── */
+.grade-header {
+  display: grid;
+  grid-template-columns: 70px 130px repeat(7, 1fr);
+  background: linear-gradient(135deg, var(--qd), var(--qm));
+  position: sticky; top: 0; z-index: 10;
+  min-width: 900px;
+}
+.grade-header__turno-label,
+.grade-header__turma-label {
+  padding: 10px 8px; border-right: 1px solid rgba(255,255,255,.15);
+}
+.grade-header__dia {
+  padding: 10px 6px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,.15);
+}
+.grade-header__dia--fim { opacity: .65; }
+.grade-header__dia-nome {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  color: #fff; letter-spacing: .06em;
+}
+.grade-header__dia-data { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 1px; font-family: var(--font-mono); }
+
+/* ── Seção de turno ──────────────────────────────────────────────────────── */
+.grade-turno { min-width: 900px; }
+.grade-turno__header {
+  padding: 6px 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.grade-turno--manha .grade-turno__header { background: #fff8e1; border-top: 2px solid var(--yellow); border-bottom: 1px solid var(--yellow-bd); }
+.grade-turno--tarde  .grade-turno__header { background: var(--sf2); border-top: 2px solid var(--qb); border-bottom: 1px solid var(--bd2); }
+.grade-turno--noite  .grade-turno__header { background: var(--purple-dim); border-top: 2px solid var(--purple); border-bottom: 1px solid var(--purple-bd); }
+
+.grade-turno__label {
+  font-family: var(--font-display); font-size: 13px; font-weight: 800;
+  letter-spacing: .12em;
+}
+.grade-turno--manha .grade-turno__label { color: var(--yellow); }
+.grade-turno--tarde  .grade-turno__label { color: var(--qm); }
+.grade-turno--noite  .grade-turno__label { color: var(--purple); }
+
+/* ── Linha de turma ──────────────────────────────────────────────────────── */
+.grade-turma {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid var(--bd);
+  min-width: 900px;
+}
+.grade-turma:last-child { border-bottom: none; }
+
+.grade-turma__nome {
+  padding: 8px 12px; display: flex; align-items: center;
+  background: var(--bg); border-right: 3px solid var(--qb);
+  font-size: 13px; font-weight: 700; color: var(--qd);
+  font-family: var(--font-semi); letter-spacing: .02em;
+  min-height: 80px; word-break: break-word;
+  position: sticky; left: 0; z-index: 5;
+}
+
+.grade-turma__slots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* ── Coluna de dia ───────────────────────────────────────────────────────── */
+.grade-dia {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 4px; border-right: 1px solid var(--bd);
+  background: var(--sf);
+}
+.grade-dia:last-child { border-right: none; }
+.grade-dia--fim { background: #fafbfc; opacity: .75; }
+
+/* ── Célula de encontro ──────────────────────────────────────────────────── */
+.celula {
+  min-height: 36px; border-radius: 5px; padding: 5px 7px;
+  position: relative; transition: all .12s;
+  border-left: 3px solid transparent;
+}
+.celula--vazia {
+  border: 1.5px dashed var(--bd); display: flex;
+  align-items: center; justify-content: center;
+}
+.celula--preenchida {
+  background: var(--sf2); border: 1px solid var(--bd2);
+}
+.celula--ok {
+  background: var(--green-dim); border-color: var(--green-bd);
+}
+.celula--clicavel { cursor: pointer; }
+.celula--clicavel.celula--vazia:hover { border-color: var(--qb); background: var(--sf2); }
+.celula--clicavel.celula--preenchida:hover { filter: brightness(.96); transform: scale(1.01); }
+.celula--clicavel.celula--ok:hover { filter: brightness(.97); transform: scale(1.01); }
+
+.celula__mais { color: var(--bd2); font-size: 18px; transition: color .12s; }
+.celula--vazia:hover .celula__mais { color: var(--qb); }
+
+.celula__num { font-size: 10px; color: var(--qm); font-weight: 700; font-family: var(--font-mono); margin-bottom: 2px; }
+.celula__disc { font-size: 11px; font-weight: 700; color: var(--tx); line-height: 1.3; }
+.celula__prof { font-size: 10px; color: var(--tx2); margin-top: 2px; }
+.celula__check { position: absolute; top: 4px; right: 5px; color: var(--green); font-size: 11px; font-weight: 700; }
+
+/* ── Modal form ──────────────────────────────────────────────────────────── */
+.enc-form { display: flex; flex-direction: column; gap: 14px; }
+.enc-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.real-toggle {
+  width: 100%; height: 38px; border-radius: var(--radius);
+  background: var(--red-dim); border: 1.5px solid var(--red-bd);
+  color: var(--red); font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all .15s; font-family: inherit;
+}
+.real-toggle--sim {
+  background: var(--green-dim); border-color: var(--green-bd); color: var(--green);
+}
+.modal-actions {
+  display: flex; justify-content: flex-end; gap: 10px;
+  margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--bd);
+}
+
+/* ── Print ───────────────────────────────────────────────────────────────── */
+@media print {
+  .cron-top, .cron-controles, .btn-print { display: none !important; }
+  .cron-grade-wrap { border: none; box-shadow: none; overflow: visible; }
+  .cron-legenda { break-inside: avoid; }
+  .grade-turma__nome { position: static; }
+  .grade-header { position: static; }
+  body { background: white !important; }
+  .celula--vazia { display: none; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cron-controles { flex-direction: column; align-items: flex-start; }
+  .cron-filtros { margin-left: 0; }
+  .cron-sel-turma { width: 100%; }
+}
+
+/* Lock buttons */
+.lock-btn {
+  font-size: 14px; background: none; border: none;
+  cursor: pointer; padding: 2px 4px; border-radius: 4px;
+  transition: all .12s; line-height: 1;
+}
+.lock-btn--locked { opacity: 1; }
+.lock-btn--open   { opacity: .5; }
+.lock-btn:hover   { opacity: 1; transform: scale(1.15); }
+.lock-badge { font-size: 12px; }
+
+.grade-turma__lock { font-size: 11px; margin-left: 4px; opacity: .7; }
+
+.grade-turno__hora {
+  font-size: 11px; color: var(--tx3);
+  background: rgba(255,255,255,.6);
+  padding: 2px 7px; border-radius: 99px;
+  font-family: var(--font-mono);
+}
+
+/* Aulão and Fórum turno sections */
+.grade-turno--aulao .grade-turno__header { background: var(--orange-dim); border-top: 2px solid var(--orange); border-bottom: 1px solid #f0c090; }
+.grade-turno--aulao .grade-turno__label  { color: var(--orange); }
+.grade-turno--forum .grade-turno__header { background: var(--green-dim); border-top: 2px solid var(--green); border-bottom: 1px solid var(--green-bd); }
+.grade-turno--forum .grade-turno__label  { color: var(--green); }
+
+.celula--locked { cursor: default; opacity: .75; }
+.celula__lock   { font-size: 14px; opacity: .4; }
+
+.grade-dia--bloqueado {
+  background: repeating-linear-gradient(45deg, var(--bg2) 0px, var(--bg2) 3px, var(--bg) 3px, var(--bg) 6px);
+}
+
+/* Semana lock button */
+.semana-lock-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all .15s; font-family: inherit; border: 1.5px solid;
+  white-space: nowrap;
+}
+.semana-lock-btn--open {
+  background: var(--sf); color: var(--tx2); border-color: var(--bd);
+}
+.semana-lock-btn--open:hover { background: var(--yellow-dim); color: var(--yellow); border-color: var(--yellow-bd); }
+.semana-lock-btn--locked {
+  background: var(--red-dim); color: var(--red); border-color: var(--red-bd);
+}
+.semana-lock-btn--locked:hover { background: var(--red); color: #fff; }
+.semana-lock-btn:disabled { opacity: .6; cursor: default; }
+
+.semana-lock-badge {
+  font-size: 12px; font-weight: 700; padding: 5px 11px;
+  background: var(--red-dim); color: var(--red); border: 1.5px solid var(--red-bd);
+  border-radius: var(--radius);
+}
+
+/* Locked grade overlay */
+.cron-grade-wrap--locked { opacity: .9; }
+.cron-grade-wrap--locked .grade-header {
+  background: linear-gradient(135deg, #4a5568, #6a7888);
+}
+
+/* Assunto in cell */
+.celula__assunto {
+  font-size: 10px; color: var(--qm); font-style: italic;
+  margin-top: 1px; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Field label hint */
+.field__label-hint { font-weight: 400; color: var(--tx3); text-transform: none; letter-spacing: 0; }
+
+/* Slot info */
+.enc-slot-info {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: var(--radius);
+  background: var(--sf2); border: 1.5px solid var(--bd2);
+  margin-bottom: 4px;
+}
+.enc-slot-info__turno {
+  font-family: var(--font-display); font-size: 14px; font-weight: 800;
+  color: var(--qm); letter-spacing: .06em;
+}
+.enc-slot-info__hora {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--tx);
+}
+.enc-slot-info__dur { font-size: 12px; color: var(--tx3); }
+
+/* Aviso disponibilidade */
+.enc-aviso-disp {
+  margin-top: 6px; padding: 8px 11px;
+  background: var(--yellow-dim); border: 1.5px solid var(--yellow-bd);
+  border-radius: var(--radius); font-size: 12px; font-weight: 600; color: var(--yellow);
+}
+
+/* Alerta no slot info quando nenhum prof disponível */
+.enc-slot-info__alerta {
+  margin-left: auto;
+  font-size: 12px; font-weight: 700;
+  color: var(--yellow); background: var(--yellow-dim);
+  padding: 2px 9px; border-radius: 99px;
+  border: 1px solid var(--yellow-bd);
+}
+
+/* Descrição da aula selecionada */
+.enc-aula-desc {
+  margin-top: 6px; padding: 9px 12px;
+  background: var(--sf2); border: 1px solid var(--bd2);
+  border-radius: var(--radius); font-size: 12px; color: var(--tx2);
+  line-height: 1.6; white-space: pre-wrap;
+}

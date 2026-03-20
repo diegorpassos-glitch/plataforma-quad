@@ -1,0 +1,43 @@
+.header {
+  height: 58px;
+  background: linear-gradient(135deg, var(--qd) 0%, var(--qm) 60%, var(--qb) 100%);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; position: sticky; top: 0; z-index: 100; flex-shrink: 0;
+  box-shadow: 0 3px 14px rgba(10,58,82,.25);
+}
+.header__left { display: flex; align-items: center; gap: 14px; }
+.header__menu-btn {
+  width: 34px; height: 34px; border-radius: 7px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .15s;
+}
+.header__menu-btn:hover { background: rgba(255,255,255,.22); }
+.hamburger { display: flex; flex-direction: column; gap: 4px; }
+.hamburger span { display: block; height: 2px; background: rgba(255,255,255,.9); border-radius: 1px; transition: all .2s ease; transform-origin: center; }
+.hamburger span:nth-child(1) { width: 16px; }
+.hamburger span:nth-child(2) { width: 12px; }
+.hamburger span:nth-child(3) { width: 16px; }
+.hamburger--open span:nth-child(1) { width: 14px; transform: rotate(45deg) translate(4px, 4px); }
+.hamburger--open span:nth-child(2) { opacity: 0; }
+.hamburger--open span:nth-child(3) { width: 14px; transform: rotate(-45deg) translate(4px, -4px); }
+.header__brand { display: flex; align-items: baseline; gap: 6px; }
+.header__brand-quad { font-family: var(--font-display); font-size: 22px; letter-spacing: .1em; color: #fff; font-weight: 800; }
+.header__brand-cronos { font-family: var(--font-display); font-size: 22px; letter-spacing: .08em; color: rgba(255,255,255,.65); font-weight: 600; }
+.header__right { display: flex; align-items: center; gap: 12px; }
+.header__user { display: flex; align-items: center; gap: 9px; }
+.header__avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.5);
+  color: #fff; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.header__user-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.9); }
+.header__logout {
+  width: 32px; height: 32px; border-radius: 7px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .15s;
+}
+.header__logout:hover { background: rgba(214,48,48,.25); color: #fff; border-color: rgba(255,255,255,.3); }
+@media (max-width: 600px) { .header__user-name { display: none; } .header__brand-cronos { display: none; } }
